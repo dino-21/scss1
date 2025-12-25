@@ -1,0 +1,172 @@
+/* ========== Reset ========== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ul,
+ol,
+li {
+  list-style: none;
+}
+
+body {
+  font-family: "맑은 고딕";
+  color: #000;
+  background: #f6f6f6; // 카드가 더 예쁘게 보이도록 배경 추가
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ========== Variables ========== */
+$max-width: 1200px;
+$card-width: 280px;
+$card-height: 395px;
+
+$radius-card: 16px;
+$radius-img: 12px;
+
+$shadow-base: 0 6px 16px rgba(0, 0, 0, 0.12);
+$shadow-hover: 0 14px 28px rgba(0, 0, 0, 0.18);
+
+$gray-text: #666;
+
+/* ========== Layout 공통 컨테이너 ========== */
+.container {
+  max-width: $max-width;
+  width: 100%;
+  margin: 0 auto;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: space-between;
+}
+
+/* ========== Main ========== */
+main {
+  min-height: 600px;
+}
+
+/* ========== Section Grid ========== */
+.section-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.banchan {
+  width: 100%;
+  min-height: 1000px;
+
+  > h3 {
+    width: 100%;
+    font-size: 27px;
+    text-align: center;
+    line-height: 30px;
+  }
+
+  > p {
+    width: 100%;
+    font-size: 17px;
+    text-align: center;
+    color: $gray-text;
+    margin-bottom: 25px;
+  }
+
+  // a 태그가 카드 전체를 감싸므로, hover 시 UX 개선
+  > a {
+    display: block;
+  }
+}
+
+/* ========== Product Card (ex4 업그레이드) ========== */
+.product-card {
+  width: $card-width;
+  height: $card-height;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  background: #fff;
+  border-radius: $radius-card;
+  padding: 12px;
+  box-shadow: $shadow-base;
+
+  position: relative; // sold-out 배지 위치를 위해
+  overflow: hidden;   // 이미지 확대 시 밖으로 삐져나오는 거 방지
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  // 카드 hover: 살짝 띄우기 + 그림자 강화
+  &:hover {
+    transform: translateY(-6px);  /*카드가 위로 6px 떠오른다. 위로 6px */
+    box-shadow: $shadow-hover;
+
+    // 카드 hover일 때, 이미지도 살짝 확대
+    > img {
+      transform: scale(1.04);
+    }
+  }
+
+  > img {
+    width: 100%;
+    margin: 0 0 15px 0;
+    border-radius: $radius-img;
+    object-fit: cover;
+
+    transition: transform 0.2s ease;
+  }
+
+  > h4 {
+    font-size: 17px;
+    color: #000;
+  }
+
+  > p {
+    font-size: 14px;
+    color: $gray-text;
+    text-align: left;
+    line-height: 1.4;
+  }
+
+  > h5 {
+    font-size: 17px;
+    color: #000;
+    margin-top: auto; // 가격을 아래로 밀어서 카드 정렬 안정화
+  }
+
+  // 품절 상태: 카드 흐리게 + 배지
+  &.sold-out {
+    opacity: 0.55;
+
+    &::after {
+      content: "SOLD OUT";
+      position: absolute;
+      top: 12px;
+      right: 12px;
+
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    // 품절은 hover로 떠오르는 느낌을 약하게
+    &:hover {
+      transform: translateY(-2px);  /* 위로 2px */
+    }
+  }
+}

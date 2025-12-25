@@ -1,0 +1,17 @@
+$main-color: tomato; // 메인 색상 변수 (한 곳에서 관리)
+$box-width: 200px; // 박스 너비 변수
+
+.box {
+  width: $box-width;   // 변수로 너비 지정
+  padding: 20px;
+  background-color: $main-color;  // 변수로 배경색 지정
+  color: white;
+  text-align: center;
+  border-radius: 8px;
+  transition: filter 0.2s ease; // hover 효과를 부드럽게
+
+  &:hover {
+    filter: brightness(90%);   // 마우스 올리면 살짝 어둡게
+    cursor: pointer;
+  }
+}

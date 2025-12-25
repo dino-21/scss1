@@ -1,0 +1,113 @@
+/* ex6.scss */
+// Entry Point
+
+
+// Reset
+@use "reset2";
+
+// 공통 변수
+@use "variables" as v;
+
+// 레이아웃
+@use "layout";
+
+/* Banchan Section*/
+
+
+.banchan {
+  width: 100%;
+  min-height: 1000px;
+
+  > h3 {
+    width: 100%;
+    font-size: 27px;
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  > p {
+    width: 100%;
+    font-size: 17px;
+    text-align: center;
+    color: v.$gray-text;
+    margin: 15px 0 25px;
+  }
+}
+
+/* Product Card  */
+
+.product-card {
+  width: v.$card-width;
+  height: v.$card-height;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #fff;
+  border-radius: v.$radius-card;
+  padding: 12px;
+  box-shadow: v.$shadow-base;
+
+  position: relative;
+  overflow: hidden;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: v.$shadow-hover;
+
+    img {
+      transform: scale(1.04);
+    }
+  }
+
+  img {
+    border-radius: v.$radius-img;
+    margin-bottom: 15px;
+    transition: transform 0.2s ease;
+  }
+
+  h4 {
+    font-size: 17px;
+    margin-bottom: 6px;
+  }
+
+  p {
+    font-size: 14px;
+    color: v.$gray-text;
+    line-height: 1.4;
+  }
+
+  h5 {
+    font-size: 17px;
+    margin-top: auto;
+  }
+
+  /* 품절 상태 */
+  &.sold-out {
+    opacity: 0.55;
+
+    &::after {
+      content: "SOLD OUT";
+      position: absolute;
+      top: 12px;
+      right: 12px;
+
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+
+
+/*SCSS는 CSS를 나눠서 관리하고,
+ex6.scss에서 조립해서 한 장의 CSS로 만드는 기술이다*/

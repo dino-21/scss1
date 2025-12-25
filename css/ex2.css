@@ -1,0 +1,50 @@
+@charset "UTF-8";
+/* Reset */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ul,
+ol,
+li {
+  list-style: none;
+}
+
+body {
+  font-family: "맑은 고딕";
+  color: #000;
+}
+
+a {
+  text-decoration: none;
+}
+
+/*  Variables */
+/*  Menu Style */
+.menu {
+  display: flex;
+  gap: 10px;
+  margin: 30px;
+}
+.menu > .menu-item {
+  padding: 10px 16px;
+  background-color: #ddd;
+  border-radius: 20px;
+  cursor: pointer;
+  /* 마우스를 올렸을 때 hover 처리 */
+  transition: filter 0.2s ease, color 0.2s ease;
+}
+.menu > .menu-item:hover {
+  filter: brightness(90%);
+}
+.menu > .menu-item.active {
+  background-color: tomato;
+  color: #fff;
+  font-weight: bold;
+}
+
+/*# sourceMappingURL=ex2.css.map */

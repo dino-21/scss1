@@ -1,0 +1,139 @@
+@charset "UTF-8";
+/* ========== Reset ========== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ul,
+ol,
+li {
+  list-style: none;
+}
+
+body {
+  font-family: "맑은 고딕";
+  color: #000;
+  background: #f6f6f6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ========== Variables ========== */
+/* ========== Layout 공통 컨테이너 ========== */
+.container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: space-between;
+}
+
+/* ========== Main ========== */
+main {
+  min-height: 600px;
+}
+
+/* ========== Section Grid ========== */
+.section-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.banchan {
+  width: 100%;
+  min-height: 1000px;
+}
+.banchan > h3 {
+  width: 100%;
+  font-size: 27px;
+  text-align: center;
+  line-height: 30px;
+}
+.banchan > p {
+  width: 100%;
+  font-size: 17px;
+  text-align: center;
+  color: #666;
+  margin-bottom: 25px;
+}
+.banchan > a {
+  display: block;
+}
+
+/* ========== Product Card (ex4 업그레이드) ========== */
+.product-card {
+  width: 280px;
+  height: 395px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.product-card:hover {
+  transform: translateY(-6px); /*카드가 위로 6px 떠오른다. 위로 6px */
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+}
+.product-card:hover > img {
+  transform: scale(1.04);
+}
+.product-card > img {
+  width: 100%;
+  margin: 0 0 15px 0;
+  border-radius: 12px;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+.product-card > h4 {
+  font-size: 17px;
+  color: #000;
+}
+.product-card > p {
+  font-size: 14px;
+  color: #666;
+  text-align: left;
+  line-height: 1.4;
+}
+.product-card > h5 {
+  font-size: 17px;
+  color: #000;
+  margin-top: auto;
+}
+.product-card.sold-out {
+  opacity: 0.55;
+}
+.product-card.sold-out::after {
+  content: "SOLD OUT";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+.product-card.sold-out:hover {
+  transform: translateY(-2px); /* 위로 2px */
+}
+
+/*# sourceMappingURL=ex4.css.map */

@@ -1,0 +1,80 @@
+/* Product Card */
+// _components.scss (product-card 같은 컴포넌트)
+@use "variables";
+
+.product-card {
+  width: variables.$card-width;
+  height: variables.$card-height;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  background: #fff;
+  border-radius: variables.$radius-card;
+  padding: 12px;
+  box-shadow: variables.$shadow-base;
+
+  position: relative;
+  overflow: hidden;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: variables.$shadow-hover;
+
+    > img {
+      transform: scale(1.04);
+    }
+  }
+
+  > img {
+    width: 100%;
+    margin: 0 0 15px 0;
+    border-radius: variables.$radius-img;
+    object-fit: cover;
+
+    transition: transform 0.2s ease;
+  }
+
+  > h4 {
+    font-size: 17px;
+    color: #000;
+  }
+
+  > p {
+    font-size: 14px;
+    color: variables.$gray-text;
+    text-align: left;
+    line-height: 1.4;
+  }
+
+  > h5 {
+    font-size: 17px;
+    color: #000;
+    margin-top: auto;
+  }
+
+  &.sold-out {
+    opacity: 0.55;
+
+    &::after {
+      content: "SOLD OUT";
+      position: absolute;
+      top: 12px;
+      right: 12px;
+
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}

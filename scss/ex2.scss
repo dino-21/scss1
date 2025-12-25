@@ -1,0 +1,55 @@
+/* Reset */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ul,
+ol,
+li {
+  list-style: none;
+}
+
+body {
+  font-family: "맑은 고딕";
+  color: #000;
+}
+
+a {
+  text-decoration: none;
+}
+
+/*  Variables */
+$main-color: tomato;
+$inactive-color: #ddd;
+
+/*  Menu Style */
+.menu {
+  display: flex;
+  gap: 10px;
+  margin: 30px;
+
+  >.menu-item {
+    padding: 10px 16px;
+    background-color: $inactive-color;
+    border-radius: 20px;
+    cursor: pointer;
+
+    /* 마우스를 올렸을 때 hover 처리 */
+    transition: filter 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      filter: brightness(90%); // 살짝 어둡게
+    }
+
+    // 현재 선택된 메뉴 상태
+    &.active {
+      background-color: $main-color;
+      color: #fff;
+      font-weight: bold;
+    }
+  }
+}
